@@ -113,3 +113,7 @@ button{max-width:100%;overflow-wrap:anywhere}
 [data-chip="s-access"]{display:inline-flex;align-items:center;gap:8px}
 [data-chip="s-access"] img{width:48px;height:48px;border-radius:8px}
 .breath{margin-top:24px}
+.brand{flex:1 0 100%;display:flex;justify-content:center;min-height:0;padding:4px 0}
+.brand img{width:min(100%,520px);height:auto;display:block;filter:drop-shadow(0 2px 2px #0008)}
+header .safe{margin-inline:auto}
+header nav{justify-content:center}
