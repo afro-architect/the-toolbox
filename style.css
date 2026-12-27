@@ -112,3 +112,4 @@ html{scroll-padding-top:160px}
 button{max-width:100%;overflow-wrap:anywhere}
 [data-chip="s-access"]{display:inline-flex;align-items:center;gap:8px}
 [data-chip="s-access"] img{width:48px;height:48px;border-radius:8px}
+.breath{margin-top:24px}
