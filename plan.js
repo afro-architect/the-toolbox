@@ -24,7 +24,7 @@ const FROM={name:"Name it",underneath:"Underneath"};
 function checkLines(from){
  const L=[],add=(h,v,sep=", ")=>{v=[].concat(v||[]).filter(Boolean);if(v.length)L.push(h+": "+v.join(sep))};
  if(from==="name"){
-  add("Kind of moment",KIND[flow.kind]);add("Harm is",WHEN[flow.danger]);add("Room I had",flow.capacity);
+  add("Kind of moment",KIND[flow.kind]);add("Harm is",WHEN[flow.danger]);add("Capacity I had",flow.capacity);
   add("What I noticed",flow.sig);add("In my own words",flow.words);
   add("Needs",(flow.need||[]).map(n=>n==="unsure"?"Not sure or none":needName(n)+((flow.met||{})[n]?" ("+flow.met[n]+")":"")));
   add("What I could choose",flow.choose);add("What would help",flow.access);

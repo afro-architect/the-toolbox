@@ -33,7 +33,7 @@ home:()=>`<h1>What's here right now?</h1><p>You noticed something. That counts. 
 
 name:()=>{const s=flow.step||0;let b="";
  const next='<button class="primary" data-next>Continue</button>';
- if(s===0)b=`<h2>How much room do you have?</h2>${chips("capacity",[["little","A little"],["some","Some"],["lot","A lot"]],flow.capacity)}`;
+ if(s===0)b=`<h2>How much capacity do you have?</h2>${chips("capacity",[["little","A little"],["some","Some"],["lot","A lot"]],flow.capacity)}`;
  if(s===1)b=`<h2>What kind of moment is this?</h2>${chips("kind",[["good","Something good"],["over","A lot or overwhelming"],["harm","Harm or danger"],["unsure","Not sure"]],flow.kind)}${flow.kind==="harm"?`<fieldset><legend>Is the harm past, happening now, or are you unsure?</legend>${chips("danger",[["past","Past"],["now","Happening now"],["unsure","Unsure"]],flow.danger)}</fieldset><p><button data-go="help">I might hurt myself or someone, or I need help now</button></p>`:""}${flow.kind==="harm"&&flow.danger==="now"?'<p class="note">Keep what protects you. <button data-go="help">See safety and advocacy support</button></p>':""}${flow.kind==="harm"&&flow.danger==="unsure"?'<p class="note">Keep protection in place while you document what happens.</p>':""}`;
  if(s===2){const f=flow.filter||"all",sel=flow.sig||[];
   b=`<h2>What are you noticing?</h2><fieldset><legend>Show</legend>${chips("s-filter",[["all","All"],...Object.entries(SIGNALS).map(([k,g])=>[k,g.name.split(" (")[0]])],f)}</fieldset>
