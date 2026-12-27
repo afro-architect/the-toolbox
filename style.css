@@ -104,3 +104,9 @@ header{background:linear-gradient(160deg,#ffffff1f,transparent 40%,#0003),#37582
 #stuck nav button{font-size:14px;padding:4px;min-height:40px}
 @media (min-width:640px){#stuck nav{grid-template-columns:repeat(6,1fr)}}
 html{scroll-padding-top:160px}
+
+/* Narrow phones and larger text: pop-up buttons wrap instead of running off screen */
+.modalbar{flex-wrap:wrap}
+.modalbar button{flex:1 1 auto;white-space:normal;min-height:40px}
+.modalbar [data-close]{margin-left:0}
+button{max-width:100%;overflow-wrap:anywhere}
