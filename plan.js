@@ -51,7 +51,7 @@ function summary(){
  const tool=id=>TOOLS.find(t=>t.id===id).title;
  add("What I want my therapist to know",plan.note);
  plan.checks.forEach(c=>add(`${FROM[c.from]} check-in, ${c.date}`,[...c.lines,c.note&&"My note: "+c.note]));
- add("Experiences (Protection)",[...pr.pick.map(k=>EXPERIENCES.find(e=>e[0]===k)[2]),pr.danger&&"Around me: "+WHEN[pr.danger]]);
+ add("Experiences (Pick the Right Strategy)",[...pr.pick.map(k=>EXPERIENCES.find(e=>e[0]===k)[2]),pr.danger&&"Around me: "+WHEN[pr.danger]]);
  add("My strategies",planIds().map(id=>{const p=plan.prog[id]||{};return [tool(id),"tried: "+(p.tried==="yes"||afterOf(id)?"yes":"not yet"),p.status&&"progress: "+p.status,afterOf(id)&&"right after: "+afterOf(id),p.liked&&"liked: "+p.liked,p.disliked&&"didn't like: "+p.disliked].filter(Boolean).join("; ")}));
  add("What has helped me",wisdom);add("People or services I can contact",plan.contacts);
  return ["My plan (from The Toolbox)","Self-reported notes, not a diagnosis or assessment.","Date: "+new Date().toLocaleDateString(),...(L.length?L:["","Nothing recorded yet."])].join("\n");

@@ -29,7 +29,7 @@ const mistakeFlow=()=>`<fieldset><legend>Is this yours?</legend>${chips("mine",[
 
 const views={
 home:()=>`<h1>What's here right now?</h1><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
-<div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Toolbox","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Protection and relationships","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
+<div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Toolbox","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Pick the Right Strategy","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
 
 name:()=>{const s=flow.step||0;let b="";
  const next='<button class="primary" data-next>Continue</button>';
@@ -118,7 +118,7 @@ protect:()=>{
   ${ids.length>3?`<p><button data-pall>${pr.all?"Show fewer":"Show more strategies"}</button></p>`:""}
   ${has("fight","flight","freeze","fawn","flop","close")?`<details><summary>Why this might happen</summary><p>These responses may have helped you survive. You get to notice whether they're still needed. They are not types of people, and closeness patterns can change. ${link("https://pmc.ncbi.nlm.nih.gov/articles/PMC13680432/","Fawn is less researched")}.</p></details>`:""}
   ${has("boundary","conflict","loved")?`<details><summary>Why conversations can feel threatening</summary><p>Feeling a loss of ${link("https://www.isbe.net/Documents_Ed_Stat/The_SCARF_Model.pdf","status, certainty, autonomy, relatedness or fairness")} can set off a threat response. This explains harm; it doesn't excuse it.</p></details>`:""}`}
- return `<h1>Protection and relationships</h1>${groups}
+ return `<h1>Pick the Right Strategy</h1>${groups}
  ${around?`<fieldset><legend>For what's around you: is it past, happening now, or are you unsure?</legend>${chips("p-danger",[["past","Past"],["now","Happening now"],["unsure","Unsure"]],pr.danger)}</fieldset>`:""}
  <section id="results"><h2>Your strategies</h2>${picked.length?'<p><button data-pclear>Clear all</button></p>':""}${r}</section>`},
 
@@ -229,7 +229,7 @@ document.addEventListener("input",e=>{const k=e.target.dataset.plan;if(k){plan[k
 document.addEventListener("change",e=>{
  if(e.target.id==="safe"){plan.safe=e.target.checked;main.querySelectorAll("[data-save]").forEach(b=>b.disabled=!plan.safe)}
  if(e.target.id==="upload"){const f=e.target.files[0];if(!f)return;
-  const done=t=>{const ok=restore(t);plan.msg=ok?"Your plan is back. Visit Name what you experience, What's Underneath or Protection to see your choices.":"That file couldn't be read. Choose a backup ending in .json.";render()};
+  const done=t=>{const ok=restore(t);plan.msg=ok?"Your plan is back. Visit Name what you experience, What's Underneath or Pick the Right Strategy to see your choices.":"That file couldn't be read. Choose a backup ending in .json.";render()};
   f.size>500000?done(""):f.text().then(done)}
 });
 document.addEventListener("input",e=>{const k=e.target.dataset.prog;if(k){const [f,id]=k.split(":");prog(id)[f]=e.target.value;main.querySelector("pre").textContent=summary()}});

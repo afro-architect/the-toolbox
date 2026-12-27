@@ -7,7 +7,7 @@
 The Toolbox is a reflection and coping-strategy library held in liberation psychology. Visitors describe what they are experiencing, look at which needs are met or unmet, and are offered strategies that fit. They can try one, tap how it feels now (better, same or harder), and record it in a personal plan.
 
 - 45 strategies, each with a moving image, narration and transcript
-- Paths: Name what you experience, Toolbox, What's Underneath, Protection and relationships, My plan
+- Paths: Name what you experience, Toolbox, What's Underneath, Pick the Right Strategy, My plan
 - Browsing without naming anything
 - Ground me, Get help now and Quick exit kept within reach
 - One strategy that affirms when someone needs to be witnessed by a supportive human
