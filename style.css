@@ -110,3 +110,5 @@ html{scroll-padding-top:160px}
 .modalbar button{flex:1 1 auto;white-space:normal;min-height:40px}
 .modalbar [data-close]{margin-left:0}
 button{max-width:100%;overflow-wrap:anywhere}
+[data-chip="s-access"]{display:inline-flex;align-items:center;gap:8px}
+[data-chip="s-access"] img{width:48px;height:48px;border-radius:8px}
