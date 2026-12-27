@@ -14,12 +14,12 @@ function tracker(){
  ${afterOf(id)?`<p>Right after trying, it felt: ${afterOf(id)}</p>`:""}
  <label>What I liked<textarea rows="2" data-prog="liked:${id}">${esc(p.liked||"")}</textarea></label>
  <label>What I didn't like<textarea rows="2" data-prog="disliked:${id}">${esc(p.disliked||"")}</textarea></label>
- <p class="row"><button data-tool="${id}">Open the steps</button><button data-drop="${id}">Remove from my plan</button></p></details>`}).join("")||"<p>No strategies yet. Try Name it, or add one below.</p>"}
+ <p class="row"><button data-tool="${id}">Open the steps</button><button data-drop="${id}">Remove from my plan</button></p></details>`}).join("")||"<p>No strategies yet. Try Name what you experience, or add one below.</p>"}
  <details id="addmore"><summary>Add another strategy</summary><div class="chips">${others.map(t=>`<button data-add="${t.id}">${t.title}</button>`).join("")}</div></details>`;
 }
 const KIND={good:"Something good",over:"A lot or overwhelming",harm:"Harm or danger",unsure:"Not sure"};
 const WHEN={past:"Past",now:"Happening now",unsure:"Unsure"};
-const FROM={name:"Name it",underneath:"Underneath"};
+const FROM={name:"Name what you experience",underneath:"What's Underneath"};
 // Lines describing the answers on screen now, for a dated check-in the person chooses to keep.
 function checkLines(from){
  const L=[],add=(h,v,sep=", ")=>{v=[].concat(v||[]).filter(Boolean);if(v.length)L.push(h+": "+v.join(sep))};
@@ -41,10 +41,10 @@ const isSaved=(from,lines)=>plan.checks.some(c=>c.from===from&&c.lines.join("\n"
 const saveButton=(from,lines)=>isSaved(from,lines)?'<button disabled>Saved to My plan</button>':`<button class="primary" data-check="${from}">Save this check-in to My plan</button>`;
 function checkins(){
  const now=Object.keys(FROM).map(f=>[f,checkLines(f)]).filter(([f,l])=>l.length&&!isSaved(f,l));
- return `<h2>My check-ins</h2><p>A dated record from Name it and Underneath. You choose what to keep, and only saved check-ins go into your download summary.</p>
+ return `<h2>My check-ins</h2><p>A dated record from Name what you experience and What's Underneath. You choose what to keep, and only saved check-ins go into your download summary.</p>
  ${now.map(([f,l])=>`<div class="card"><h3>${FROM[f]}: not saved yet</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${saveButton(f,l)}</div>`).join("")}
  ${plan.checks.map((c,i)=>`<details class="card"><summary><b>${FROM[c.from]}</b> <span class="tag">${esc(c.date)}</span></summary><ul>${c.lines.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <label>My note (what was happening, what changed)<textarea rows="2" data-note="${i}">${esc(c.note)}</textarea></label><p><button data-uncheck="${i}">Delete this check-in</button></p></details>`).reverse().join("")||(now.length?"":"<p>No check-ins yet. Answer a few questions in Name it or Underneath, then save.</p>")}`;
+ <label>My note (what was happening, what changed)<textarea rows="2" data-note="${i}">${esc(c.note)}</textarea></label><p><button data-uncheck="${i}">Delete this check-in</button></p></details>`).reverse().join("")||(now.length?"":"<p>No check-ins yet. Answer a few questions in Name what you experience or What's Underneath, then save.</p>")}`;
 }
 function summary(){
  const L=[],add=(h,v)=>{v=[].concat(v||[]).filter(Boolean);if(v.length)L.push("",h,...v.map(x=>"- "+x))};

@@ -29,7 +29,7 @@ const mistakeFlow=()=>`<fieldset><legend>Is this yours?</legend>${chips("mine",[
 
 const views={
 home:()=>`<h1>What's here right now?</h1><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
-<div class="grid">${[["name","Name it","Walk through it one question at a time."],["toolbox","Toolbox","Browse coping strategies without naming anything."],["underneath","Underneath","Needs, feelings, parts and beliefs."],["protect","Protection and relationships","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
+<div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Toolbox","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Protection and relationships","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
 
 name:()=>{const s=flow.step||0;let b="";
  const next='<button class="primary" data-next>Continue</button>';
@@ -58,7 +58,7 @@ name:()=>{const s=flow.step||0;let b="";
    while(rest.length){rest.sort((a,b)=>gain(b)-gain(a));const x=rest.shift();out.push(x);sigs.forEach(g=>g[1].includes(x.id)&&seen.add(g[0]))}m=out}
   const n=flow.capacity==="little"||(flow.choose||[]).includes("Nothing yet")?1:3, at=(flow.page||0)*n%m.length;
   b=`<h2>${n===1?"One small thing":"Some options"}</h2>${flow.danger==="now"?'<p class="note">Safety first. <button data-go="help">Get support now</button></p>':""}<div class="grid">${m.slice(at,at+n).map(x=>`<div>${card(x)}<p><small>${why(x).length?"Matches: "+why(x).map(esc).join(", ")+"<br>":""}Evidence: ${EV[x.ev][0]}</small></p></div>`).join("")}</div><p>${m.length>n?"<button data-more>Show other options</button> ":""}<button data-tool="witness">I need to be witnessed by a person</button></p><p id="keep"></p>`}
- return `<h1>Name it</h1><p>Step ${s+1} of 6</p>${b}<div class="row" style="margin-top:20px">${s?'<button data-back>Back</button>':""}${s<5?next:""}<button data-reset>Start over</button></div>`},
+ return `<h1>Name what you experience</h1><p>Step ${s+1} of 6</p>${b}<div class="row" style="margin-top:20px">${s?'<button data-back>Back</button>':""}${s<5?next:""}<button data-reset>Start over</button></div>`},
 
 toolbox:()=>{const m=TOOLS.filter(x=>(filter.need==="all"||x.needs.includes(filter.need))&&(filter.doorway==="all"||x.doorway===filter.doorway));
  return `<h1>Toolbox</h1><fieldset><legend>Need</legend>${chips("f-need",[["all","All"],...NEEDS],filter.need)}</fieldset><fieldset><legend>Where</legend>${chips("f-doorway",[["all","All"],["inside-me","Inside me"],["between-us","Between us"],["around-me","Around me"]],filter.doorway)}</fieldset><p>${m.length} tools</p><div class="grid">${m.map(card).join("")||"<p>No tools match yet.</p>"}</div>`},
@@ -93,7 +93,7 @@ underneath:()=>{const t=under.tab,u=under;let b="";
   <p aria-live="polite">${m.length} matching ${m.length===1?"strategy":"strategies"}, closest first</p>
   <div class="grid">${shown.map(([x,why])=>`<div>${card(x)}<p><small>Matches: ${why.map(esc).join(", ")}</small></p></div>`).join("")}</div>
   ${m.length>3?`<p><button data-all>${u.all?"Show fewer":"Show all "+m.length}</button></p>`:""}`}
- return `<h1>Underneath</h1>${chips("tab",[["needs","Needs"],["feelings","Feelings"],["parts","Parts"],["beliefs","Core beliefs"],["people","Who feels safe"],["feeds","What feeds me"]],t)}${b}<section><h2>Your strategies${picked.length?` (${picked.length} selected)`:""}</h2>${r}</section><p id="keep"></p>`},
+ return `<h1>What's Underneath</h1>${chips("tab",[["needs","Needs"],["feelings","Feelings"],["parts","Parts"],["beliefs","Core beliefs"],["people","Who feels safe"],["feeds","What feeds me"]],t)}${b}<section><h2>Your strategies${picked.length?` (${picked.length} selected)`:""}</h2>${r}</section><p id="keep"></p>`},
 
 protect:()=>{
  const picked=EXPERIENCES.filter(e=>pr.pick.includes(e[0]));
@@ -136,7 +136,7 @@ help:()=>`<h1>Get more help</h1><p>Choose what's true. Nothing here is scored or
 about:()=>`<h1>About</h1><p>A reflection and coping library held in liberation psychology. It is not therapy, diagnosis or crisis care, and it can't replace being witnessed by a person.</p><p>"We did not just inherit wounds. We inherited wisdom." (from Dr. Thema Bryant's slides)</p><h2>Roots</h2><p>Liberation psychology, Freire, transformative justice, Kwanzaa and Pan-African values, Sankofa and trauma-informed design.</p><h2>What guides it</h2><ul><li>Self-care alone cannot fix harm that systems cause.</li><li>Healing happens with others. "Rarely, if ever, are any of us healed in isolation. Healing is an act of communion." (bell hooks, ${link("https://www.uua.org/worship/words/quote/healing-act-communion","All About Love")})</li><li>No one should have to be that strong. This site does not praise anyone for getting over it.</li></ul>${media("welcome")}<h2>Learning from</h2><p>${link("https://arrow-journal.org/healing-justice-for-a-world-on-fire/","Loretta Pyles on healing justice")}; Pyles, Progressive Community Organizing; Kelly Hayes and Mariame Kaba, ${link("https://www.haymarketbooks.org/books/1922-let-this-radicalize-you","Let This Radicalize You")}; Dean Spade; adrienne maree brown; Prentis Hemphill; Dr. Thema Bryant; Dr. Mariel Buqué; John Ratey, Spark; Nedra Tawwab; Sara Kuburic; Nawal Mustafa; Emily Esfahani Smith. Ideas are credited and the wording is our own; none of them has reviewed or endorsed this site.</p><h2>Evidence</h2><p>${link("https://pmc.ncbi.nlm.nih.gov/articles/PMC12284662/","Unguided digital PTSD programs have not shown a significant effect")}, so please keep reaching toward people. Transformative justice has ${link("https://pmc.ncbi.nlm.nih.gov/articles/PMC13262466/","limited formal outcome evidence")}; it is a values commitment here.</p><p>${link("https://pmc.ncbi.nlm.nih.gov/articles/PMC4314337/","A review of 29 studies found exercise raises BDNF measured in blood")}, with a smaller effect in studies with more women.</p><h2>Privacy</h2><p>No accounts, ads or tracking. Your answers are not sent to us. They disappear when the page closes unless you download them in My plan. Quick exit does not erase browser history or saved files.</p><h2>Still to come</h2><p>Art, animation loops, narration, local resources and reviewer names.</p>`};
 
 const HOW={
-home:"Pick where to start. If you're not sure, choose Name it.",
+home:"Pick where to start. If you're not sure, choose Name what you experience.",
 name0:"Tap the one that matches your energy. It sets how many options you'll see. Then tap Continue.",
 name1:"Tap the one closest to this moment, then Continue. \"Not sure\" is fine.",
 name2:"Tap everything you're noticing, or skip. Use Show to see one group at a time.",
@@ -229,7 +229,7 @@ document.addEventListener("input",e=>{const k=e.target.dataset.plan;if(k){plan[k
 document.addEventListener("change",e=>{
  if(e.target.id==="safe"){plan.safe=e.target.checked;main.querySelectorAll("[data-save]").forEach(b=>b.disabled=!plan.safe)}
  if(e.target.id==="upload"){const f=e.target.files[0];if(!f)return;
-  const done=t=>{const ok=restore(t);plan.msg=ok?"Your plan is back. Visit Name it, Underneath or Protection to see your choices.":"That file couldn't be read. Choose a backup ending in .json.";render()};
+  const done=t=>{const ok=restore(t);plan.msg=ok?"Your plan is back. Visit Name what you experience, What's Underneath or Protection to see your choices.":"That file couldn't be read. Choose a backup ending in .json.";render()};
   f.size>500000?done(""):f.text().then(done)}
 });
 document.addEventListener("input",e=>{const k=e.target.dataset.prog;if(k){const [f,id]=k.split(":");prog(id)[f]=e.target.value;main.querySelector("pre").textContent=summary()}});
