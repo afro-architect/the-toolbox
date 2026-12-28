@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Toolbox</title>
-<link rel="stylesheet" href="style.css?v=fit3">
+<link rel="stylesheet" href="style.css?v=side2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,9 +50,12 @@
   <div class="modalbar safe"><button data-ground>Ground me</button><button data-go="help">Get help now</button><button data-exit>Quick exit</button><button data-close>Close</button></div>
   <div id="toolbody"></div>
 </dialog>
-<script src="data.js"></script><script src="more.js"></script><script src="plan.js"></script><script src="app.js?v=fit3"></script>
+<script src="data.js"></script><script src="more.js"></script><script src="plan.js"></script><script src="app.js?v=side2"></script>
 <div id="scrim"></div>
-<script>(()=>{const side=document.querySelector('header nav').cloneNode(true);side.id='side';side.setAttribute('aria-label','Sections menu');document.body.append(side);
+<script>(()=>{const side=document.querySelector('header nav').cloneNode(true);side.id='side';side.setAttribute('aria-label','Sections menu');const hero=document.querySelector('#hero'),hdr=document.querySelector('header'),wide=matchMedia('(min-width:701px)');
+const arrange=()=>{const v=hero.querySelector('video'),on=!v.paused;wide.matches?hdr.after(hero):hdr.before(hero);if(on)v.play().catch(()=>{})};wide.addEventListener('change',arrange);arrange();
+document.body.append(side);[['data-ground','Ground me'],['data-go','Get help now','help'],['data-exit','Quick exit']].forEach(([k,t,v])=>{const b=document.createElement('button');b.setAttribute(k,v||'');b.textContent=t;b.className='wideonly';side.append(b)});
+
 const set=o=>{document.body.classList.toggle('menu-open',o);document.querySelectorAll('.menubtn').forEach(b=>b.setAttribute('aria-expanded',o))};
 document.querySelectorAll('header .safe,#stuck .safe').forEach(r=>{const b=document.createElement('button');b.className='menubtn';b.innerHTML='&#9776; Menu';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=!document.body.classList.contains('menu-open'),h=document.querySelector('header');if(o&&h.getBoundingClientRect().bottom>innerHeight*.45)scrollTo({top:h.getBoundingClientRect().top+scrollY,behavior:'instant'});set(o);dispatchEvent(new Event('resize'))};r.prepend(b)});
 const head=document.querySelector('header'),stuck=document.querySelector('#stuck');
