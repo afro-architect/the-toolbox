@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Toolbox</title>
-<link rel="stylesheet" href="style.css?v=fit2">
+<link rel="stylesheet" href="style.css?v=fit3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,17 +50,17 @@
   <div class="modalbar safe"><button data-ground>Ground me</button><button data-go="help">Get help now</button><button data-exit>Quick exit</button><button data-close>Close</button></div>
   <div id="toolbody"></div>
 </dialog>
-<script src="data.js"></script><script src="more.js"></script><script src="plan.js"></script><script src="app.js?v=fit2"></script>
+<script src="data.js"></script><script src="more.js"></script><script src="plan.js"></script><script src="app.js?v=fit3"></script>
 <div id="scrim"></div>
 <script>(()=>{const side=document.querySelector('header nav').cloneNode(true);side.id='side';side.setAttribute('aria-label','Sections menu');document.body.append(side);
 const set=o=>{document.body.classList.toggle('menu-open',o);document.querySelectorAll('.menubtn').forEach(b=>b.setAttribute('aria-expanded',o))};
 document.querySelectorAll('header .safe,#stuck .safe').forEach(r=>{const b=document.createElement('button');b.className='menubtn';b.innerHTML='&#9776; Menu';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=!document.body.classList.contains('menu-open'),h=document.querySelector('header');if(o&&h.getBoundingClientRect().bottom>innerHeight*.45)scrollTo({top:h.getBoundingClientRect().top+scrollY,behavior:'instant'});set(o);dispatchEvent(new Event('resize'))};r.prepend(b)});
 const head=document.querySelector('header'),stuck=document.querySelector('#stuck');
-const place=()=>{document.querySelectorAll('header .safe,#stuck .safe').forEach(r=>{r.classList.remove('two');if(r.clientWidth&&r.scrollWidth>r.clientWidth+1)r.classList.add('two')});
+const place=()=>{document.querySelectorAll('header .safe,#stuck .safe').forEach(r=>{r.classList.remove('two');const t=[...r.children].map(b=>b.offsetTop);if(innerWidth<=700&&r.clientWidth&&Math.max(...t)>Math.min(...t)+4)r.classList.add('two')});
 const v=parseFloat(getComputedStyle(head,'::after').bottom)||0;let top=Math.max(0,head.getBoundingClientRect().bottom-v,stuck.hidden?0:stuck.offsetHeight);
 if(innerWidth<=700){const last=side.lastElementChild;top=Math.min(top,Math.max(0,innerHeight-(last.offsetTop+last.offsetHeight+14)))}
 document.documentElement.style.setProperty('--side-top',top+'px')};
-['scroll','resize','load','click'].forEach(t=>addEventListener(t,()=>requestAnimationFrame(place),{passive:true}));new ResizeObserver(place).observe(document.body);place();
+['scroll','resize','load','click'].forEach(t=>addEventListener(t,()=>requestAnimationFrame(place),{passive:true}));new ResizeObserver(place).observe(document.body);new MutationObserver(place).observe(stuck,{attributes:true,attributeFilter:['hidden']});place();
 document.querySelector('#scrim').onclick=()=>set(false);side.addEventListener('click',e=>e.target.closest('button')&&set(false));addEventListener('keydown',e=>e.key=='Escape'&&set(false))})()</script>
 </body>
 </html>
