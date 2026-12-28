@@ -141,3 +141,4 @@ header .safe,#stuck{display:none!important}
 header .bar{justify-content:center;padding:18px 16px}
 }
 @media(min-width:701px){header .bar{padding:calc(var(--v)*.55) 16px calc(var(--v)*.1)}}
+[data-exit]{background:linear-gradient(#a85029,#85391b)!important;color:#fff!important;border-color:var(--clay)!important;box-shadow:inset 0 1px 0 #ffffff4d,0 3px 0 #5e2913,0 6px 9px #33291d40}
