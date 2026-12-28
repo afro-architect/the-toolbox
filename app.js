@@ -71,7 +71,7 @@ toolbox:()=>{const m=TOOLS.filter(x=>(filter.need==="all"||x.needs.includes(filt
 tool:()=>{const x=TOOLS.find(y=>y.id===flow.tool),[label,url]=EV[x.ev];
  return `<h1>${x.title}</h1><span class="tag">${x.type}</span>
  ${x.id==="breathe"?media("breathe"):media(x.id,"demonstration of this strategy")}
- ${guide(x,true)}<h2>Steps</h2><ol>${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${x.id==="mistake"?mistakeFlow():""}<p class="note">${x.caution}</p>${x.id==="breathe"?'<div class="breath"><div class="orb" id="orb"></div><p id="cue" aria-live="polite">Still until you choose.</p></div><p><button class="primary" id="show">Show me</button> <button id="pause">Pause</button></p><p><small>The circle keeps the count. The picture is for company.</small></p>':""}${x.src?`<p><small>Inspired by ${x.src}. The wording here is our own.</small></p>`:""}${audioPh(x.id,"Narration",`<p>${x.title}.</p><p>What it is. ${GUIDE[x.id][0]}</p><p>How it helps. ${GUIDE[x.id][1]}</p><p>Needs underneath.</p><ul>${x.needs.map((n,i)=>`<li>${needName(n)}: ${LINKS[x.id][i]}.</li>`).join("")}</ul><p>Ways to use it.</p><ul>${GUIDE[x.id][2].map(w=>`<li>${w}</li>`).join("")}</ul><p>Steps.</p><ol>${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${x.caution}</p>`)}<p><b>Who could be with you?</b> Someone safe, or your own company.</p>
+ ${guide(x,true)}<h2>Steps</h2><ol>${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${x.id==="mistake"?mistakeFlow():""}<p class="note">${x.caution}</p>${x.id==="breathe"?'<div class="breath"><div class="orb" id="orb"></div><p id="cue" aria-live="polite">Still until you choose.</p></div><p><button class="primary" id="show">Show me</button> <button id="pause">Pause</button></p><p><small>The circle keeps the count. The picture is for company.</small></p>':""}${x.src?`<p><small>Inspired by ${x.src}. The wording here is our own.</small></p>`:""}${audioPh(x.id,"Narration",`<p>${x.title}.</p><p>What it is. ${GUIDE[x.id][0]}</p><p>How it helps. ${GUIDE[x.id][1]}</p><p>Needs underneath.</p><ul>${x.needs.map((n,i)=>`<li>${needName(n)}: ${LINKS[x.id][i]}.</li>`).join("")}</ul><p>Ways to use it.</p><ul>${GUIDE[x.id][2].map(w=>`<li>${w}</li>`).join("")}</ul><p>Steps.</p><ol>${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${x.caution}</p>`)}<fieldset><legend>Choose who comes with you</legend>${chips("w-with:"+x.id,WHO.map(w=>[w,w]),(plan.prog[x.id]||{}).with||[])}<p><small role="status">${((plan.prog[x.id]||{}).with||[]).length?"Added to My plan.":"Tap any to add them to My plan."}</small></p>${care(x)}</fieldset>
  <details><summary>How strong is the evidence?</summary><p>${label} ${url?link(url,"Read the research"):""}</p></details>
  <fieldset><legend>How is it now?</legend>${chips("after",[["better","Better"],["same","Same"],["harder","Harder"]],flow.after)}</fieldset>
  ${flow.after==="harder"?'<p class="note">Stop here. You did nothing wrong. <button data-ground>Ground me</button> <button data-tool="witness">Be witnessed by a person</button> <button data-go="help">Urgent help</button></p>':flow.after?'<p>Any curiosity or connection here? Only if it is there.</p><button data-record="'+x.id+'">Record how it went in My plan</button>':""}`},
@@ -206,6 +206,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.need){filter={need:d.need,doorway:"all"};view="toolbox";return render(true)}
  if(d.chip){const v=d.v,k=d.chip;
   if(k==="tab")under.tab=v;else if(k.startsWith("u-")){const n=k.slice(2),l=under[n];under[n]=l.includes(v)?l.filter(a=>a!==v):[...l,v]}else if(k.startsWith("q-")){const [f,id]=k.slice(2).split(":");const p=prog(id);p[f]=p[f]===v?"":v;if(f==="status"&&["Exploring","Practicing","Part of my routine","Paused"].includes(p[f]))p.tried="yes";plan.open=id}
+  else if(k==="c-need"){careNeed=!careNeed;drafts={}}
+  else if(k.startsWith("w-")){const p=prog(k.slice(7)),l=p.with||[];p.with=l.includes(v)?l.filter(a=>a!==v):v===OWN?[v]:[...l.filter(a=>a!==OWN),v];plan.open=k.slice(7)}
   else if(k.startsWith("f-"))filter[k.slice(2)]=v;
   else if(k.startsWith("s-")){const flip=l=>(l||[]).includes(v)?l.filter(a=>a!==v):[...(l||[]),v];flow.page=0;
    if(k==="s-filter")flow.filter=v;else if(k==="s-sig")flow.sig=flip(flow.sig);else if(k==="s-need")flow.need=v==="unsure"?((flow.need||[]).includes(v)?[]:[v]):flip(flow.need).filter(a=>a!=="unsure");else if(k==="s-choose")flow.choose=v==="Nothing yet"?((flow.choose||[]).includes(v)?[]:[v]):flip(flow.choose).filter(a=>a!=="Nothing yet");else if(k==="s-access")flow.access=flip(flow.access);else{const n=k.slice(6);flow.met={...flow.met,[n]:v}}}
@@ -213,13 +215,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(k==="p-danger")pr.danger=pr.danger===v?"":v;else{flow[k]=flow[k]===v?"":v;if(k==="kind"){flow.danger="";flow.choose=[];flow.page=0}}
   if(k==="after"){const l=plan.log.find(l=>l.id===flow.tool);if(l)l.after=flow.after;if(flow.after)prog(flow.tool).tried="yes"}
   const y=scrollY;render();scrollTo(0,y);[...(tooldlg.open?tooldlg:main).querySelectorAll(`[data-chip="${k}"]`)].find(x=>x.dataset.v===v)?.focus({preventScroll:true});return}
+ if(d.copy){const box=b.closest(".ask"),say=m=>box.querySelector("[role=status]").textContent=m,no=()=>{box.querySelector("textarea").select();say("Copy didn't work here. The text is selected for you.")};if(!navigator.clipboard)return no();navigator.clipboard.writeText(box.querySelector("textarea").value).then(()=>say("Copied."),no);return}
  if(d.check){const lines=checkLines(d.check);if(lines.length&&!isSaved(d.check,lines))plan.checks.push({from:d.check,date:new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"}),lines,note:""});const y=scrollY;render();return scrollTo(0,y)}
  if(d.uncheck){plan.checks.splice(+d.uncheck,1);const y=scrollY;render();return scrollTo(0,y)}
  if(d.record){if(tooldlg.open)tooldlg.close();plan.open=d.record;view="wisdom";render(true);main.querySelector(`[data-s="${d.record}"]`)?.scrollIntoView();return}
  if(d.add){plan.hidden=plan.hidden.filter(x=>x!==d.add);prog(d.add);plan.open=d.add;const y=scrollY;render();return scrollTo(0,y)}
- if(d.drop){plan.hidden.push(d.drop);delete plan.prog[d.drop];plan.log=plan.log.filter(l=>l.id!==d.drop);const y=scrollY;render();return scrollTo(0,y)}
+ if(d.drop){plan.hidden.push(d.drop);delete plan.prog[d.drop];drafts={};plan.log=plan.log.filter(l=>l.id!==d.drop);const y=scrollY;render();return scrollTo(0,y)}
  if(d.del){wisdom.splice(+d.del,1);return render()}
- if("erase" in d){wisdom=[];flow={};pr={pick:[],danger:"",all:false};Object.assign(under,{need:[],feeling:[],part:[],belief:[],people:[],feeds:[],type:[],edits:{},all:false});plan=newPlan("Everything on this page is erased. Files you already saved are still on your device.");return render()}
+ if("erase" in d){wisdom=[];drafts={};careNeed=false;flow={};pr={pick:[],danger:"",all:false};Object.assign(under,{need:[],feeling:[],part:[],belief:[],people:[],feeds:[],type:[],edits:{},all:false});plan=newPlan("Everything on this page is erased. Files you already saved are still on your device.");return render()}
  if(d.save){const day=new Date().toISOString().slice(0,10);
   if(d.save==="summary")saveFile(`my-plan-${day}.txt`,summary(),"text/plain");
   if(d.save==="backup")saveFile(`my-plan-backup-${day}.json`,backup(),"application/json");
@@ -252,3 +255,4 @@ gv.addEventListener("click",()=>gv.paused?gv.play().catch(()=>{}):gv.pause());
 $("#dlg").addEventListener("close",()=>au.pause());
 const pin=()=>{$("#stuck").hidden=$("header .safe").getBoundingClientRect().bottom>=0};
 addEventListener("scroll",pin,{passive:true});addEventListener("resize",pin);pin();
+document.addEventListener("input",e=>{const k=e.target.dataset.draft;if(k)drafts[k]=e.target.value});

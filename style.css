@@ -148,3 +148,4 @@ header .bar{justify-content:center;padding:18px 16px}
 .meets ul{margin:.35em 0 .9em;padding-left:1.2em}.meets span{font-weight:700;color:#3d5a34}.card .ways{margin:.4em 0 .8em}.card .ways summary{cursor:pointer;font-weight:700}.card .ways ul{margin:.4em 0;padding-left:1.2em}
 .card .needs{font-size:.85em;opacity:.75}
 .ways summary{cursor:pointer;font-weight:700}
+.ask{margin:.8em 0}.ask textarea{width:100%;box-sizing:border-box;font:inherit}

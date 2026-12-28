@@ -1,6 +1,7 @@
 // My plan: summary, backup and restore. Everything happens in the browser; nothing is sent anywhere.
 const newPlan=msg=>({note:"",contacts:"",safe:false,msg:msg||"",log:[],shown:{},prog:{},hidden:[],open:"",checks:[]});
 let plan=newPlan();
+const WHO=["A friend","Family","A group","An advocate","Your ancestors","Faith","I prefer my own company at the moment"];
 const STATUS=["Want to try","Exploring","Practicing","Part of my routine","Paused","Not for me"];
 const planIds=()=>[...new Set([...plan.log.map(l=>l.id),...Object.keys(plan.prog),...Object.values(plan.shown).flat()])].filter(id=>!plan.hidden.includes(id));
 const prog=id=>plan.prog[id]||(plan.prog[id]={tried:"",status:"",liked:"",disliked:""});
@@ -11,6 +12,7 @@ function tracker(){
  ${ids.map(id=>{const t=TOOLS.find(x=>x.id===id),p=plan.prog[id]||{};return `<details class="card" data-s="${id}" ${plan.open===id?"open":""}><summary><b>${t.title}</b> <span class="tag">${p.status||(p.tried==="yes"?"Tried":"Not tried yet")}</span></summary>
  <fieldset><legend>Have you tried it?</legend>${chips("q-tried:"+id,[["yes","Yes"],["no","Not yet"]],p.tried)}</fieldset>
  <fieldset><legend>Where are you with it?</legend>${chips("q-status:"+id,STATUS.map(x=>[x,x]),p.status)}</fieldset>
+ <fieldset><legend>Who comes with you</legend>${chips("w-with:"+id,WHO.map(w=>[w,w]),p.with||[])}</fieldset>
  ${afterOf(id)?`<p>Right after trying, it felt: ${afterOf(id)}</p>`:""}
  <label>What I liked<textarea rows="2" data-prog="liked:${id}">${esc(p.liked||"")}</textarea></label>
  <label>What I didn't like<textarea rows="2" data-prog="disliked:${id}">${esc(p.disliked||"")}</textarea></label>
@@ -52,7 +54,7 @@ function summary(){
  add("What I want my therapist to know",plan.note);
  plan.checks.forEach(c=>add(`${FROM[c.from]} check-in, ${c.date}`,[...c.lines,c.note&&"My note: "+c.note]));
  add("Experiences (Pick the Right Strategy)",[...pr.pick.map(k=>EXPERIENCES.find(e=>e[0]===k)[2]),pr.danger&&"Around me: "+WHEN[pr.danger]]);
- add("My strategies",planIds().map(id=>{const p=plan.prog[id]||{};return [tool(id),"tried: "+(p.tried==="yes"||afterOf(id)?"yes":"not yet"),p.status&&"progress: "+p.status,afterOf(id)&&"right after: "+afterOf(id),p.liked&&"liked: "+p.liked,p.disliked&&"didn't like: "+p.disliked].filter(Boolean).join("; ")}));
+ add("My strategies",planIds().map(id=>{const p=plan.prog[id]||{};return [tool(id),"tried: "+(p.tried==="yes"||afterOf(id)?"yes":"not yet"),p.status&&"progress: "+p.status,(p.with||[]).length&&"who comes with me: "+p.with.join(", "),afterOf(id)&&"right after: "+afterOf(id),p.liked&&"liked: "+p.liked,p.disliked&&"didn't like: "+p.disliked].filter(Boolean).join("; ")}));
  add("What has helped me",wisdom);add("People or services I can contact",plan.contacts);
  return ["My plan (from The Toolbox)","Self-reported notes, not a diagnosis or assessment.","Date: "+new Date().toLocaleDateString(),...(L.length?L:["","Nothing recorded yet."])].join("\n");
 }
@@ -74,7 +76,7 @@ function restore(text){
  Object.assign(under,{need:many(u.need,needs),feeling:many(u.feeling,FEEL_GROUPS.flatMap(g=>g.list.map(x=>x[0]))),part:many(u.part,PARTS.map(x=>x[0])),belief:many(u.belief,BELIEFS.map((b,i)=>String(i))),people:many(u.people,extraWords("people")),feeds:many(u.feeds,extraWords("feeds")),edits});
  pr={pick:many(p.pick,EXPERIENCES.map(e=>e[0])),danger:one(p.danger,Object.keys(WHEN)),all:false};
  wisdom=Array.isArray(d.wisdom)?d.wisdom.filter(x=>typeof x==="string").map(str):[];
- const prg={};ids.forEach(id=>{const q=obj(d.prog)[id];if(q&&typeof q==="object")prg[id]={tried:one(q.tried,["yes","no"]),status:one(q.status,STATUS),liked:str(q.liked),disliked:str(q.disliked)}});
+ const prg={};ids.forEach(id=>{const q=obj(d.prog)[id];if(q&&typeof q==="object")prg[id]={tried:one(q.tried,["yes","no"]),status:one(q.status,STATUS),with:many(q.with,WHO),liked:str(q.liked),disliked:str(q.disliked)}});
  const shown={};["name","underneath","protect"].forEach(k=>shown[k]=many(obj(d.shown)[k],ids));
  const checks=(Array.isArray(d.checks)?d.checks:[]).filter(c=>c&&Object.hasOwn(FROM,c.from)&&Array.isArray(c.lines)).slice(-200).map(c=>({from:c.from,date:str(c.date),lines:c.lines.map(str),note:str(c.note)}));
  plan={...plan,checks,prog:prg,shown,hidden:many(d.hidden,ids),note:str(d.note),contacts:str(d.contacts),log:Array.isArray(d.log)?d.log.filter(l=>l&&ids.includes(l.id)).map(l=>({id:l.id,after:one(l.after,["better","same","harder"])})):[]};
@@ -98,6 +100,7 @@ function planView(){const off=plan.safe?"":"disabled";return `<h1>My plan</h1>
 ${rainbow()}
 ${checkins()}
 ${tracker()}
+${careRequests()}
 <h2>Notes</h2>
 <label>What I want my therapist to know (optional)<textarea rows="3" data-plan="note">${esc(plan.note)}</textarea></label>
 <label>People or services I can contact (optional)<textarea rows="2" data-plan="contacts">${esc(plan.contacts)}</textarea></label>
