@@ -132,3 +132,4 @@ header .safe,#stuck .safe{flex-wrap:nowrap;justify-content:center;gap:6px}.safe 
 @media(max-width:400px){header .safe,#stuck .safe{gap:4px}.safe .menubtn,.safe button{font-size:13px;padding:6px 5px}#stuck{padding-inline:4px}header .bar{padding-inline:4px}}
 .hero{width:min(100%,124vh);min-width:min(100%,320px);max-width:none}.hero video{aspect-ratio:16/9;border-radius:14px}
 @media(max-width:700px){#side{gap:6px;padding:10px;overscroll-behavior:contain}#side button{min-height:44px;font-size:15px;padding:6px 8px;line-height:1.25}header .safe,#stuck .safe{flex-wrap:wrap}}
+@media(max-width:700px){header .safe,#stuck .safe{display:grid;grid-template-columns:repeat(4,auto);justify-content:safe center;font-size:14px;gap:5px;width:100%;box-sizing:border-box}header .safe button,#stuck .safe button{min-width:0;margin:0;white-space:nowrap;padding:6px 7px;line-height:1.2}header .safe.two,#stuck .safe.two{grid-template-columns:1fr 1fr}.safe.two button{white-space:normal}}
