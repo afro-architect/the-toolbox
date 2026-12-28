@@ -28,8 +28,12 @@ const card=x=>`<article class="card"><span class="tag">${x.type}</span><h3>${x.t
 const mistakeFlow=()=>`<fieldset><legend>Is this yours?</legend>${chips("mine",[["yes","Yes"],["partly","Partly"],["no","No"],["unsure","Not sure"]],flow.mine)}</fieldset>${flow.mine==="no"?'<p class="note">You don\'t have to carry blame that isn\'t yours. <button data-tool="proof">Keep proof</button> <button data-tool="witnesses">Gather witnesses</button></p>':flow.mine==="unsure"?'<p class="note">You can stay unsure. <button data-tool="mine">Sort it: Is this mine?</button></p>':flow.mine?`<fieldset><legend>Is there something useful you can do to put it right?</legend>${chips("fix",[["yes","Yes"],["no","No"]],flow.fix)}</fieldset>${flow.fix==="yes"?'<p class="note">Choose one action that fits the size of it: apologize, correct it or ask for help. Do it now or set a time.</p>':flow.fix==="no"?'<p class="note">Name what you can\'t change. The discomfort can be here without putting yourself on trial.</p>':""}${flow.fix?"<p>One lesson for next time, if there is one. If it replays, try naming it: \"This is the replay again.\" You made a mistake. You are not the mistake.</p>":""}`:""}`;
 
 const views={
-home:()=>`<h1>What's here right now?</h1><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
-<div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Toolbox","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Pick the Right Strategy","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
+home:()=>`<section class="story"><h1>You are writing your story</h1><p>Some pages were written for you, by other people and by systems that were not built with you in mind. That is not your fault. You still have a say in what comes next.</p>
+<ol><li><b>Choose who comes with you.</b> A friend, family, a group, your ancestors or faith. Just you is okay for now. <button class="textlink" data-go="underneath" data-story="people">Who feels safe?</button></li>
+<li><b>Understand why this is happening.</b> <button class="textlink" data-go="name">Name what you experience</button>, then look at <button class="textlink" data-go="underneath" data-story="needs">What's Underneath</button>.</li>
+<li><b>Rewrite what comes next.</b> Try one of the <button class="textlink" data-go="toolbox">tools we can use</button>, and keep what helps in <button class="textlink" data-go="wisdom">My plan</button>.</li></ol>
+<p>You can't change what happened. You can change what it gets to say about you.</p></section><h2>What's here right now?</h2><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
+<div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Tools we can use","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Pick the Right Strategy","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
 
 name:()=>{const s=flow.step||0;let b="";
  const next='<button class="primary" data-next>Continue</button>';
@@ -61,7 +65,7 @@ name:()=>{const s=flow.step||0;let b="";
  return `<h1>Name what you experience</h1><p>Step ${s+1} of 6</p>${b}<div class="row" style="margin-top:20px">${s?'<button data-back>Back</button>':""}${s<5?next:""}<button data-reset>Start over</button></div>`},
 
 toolbox:()=>{const m=TOOLS.filter(x=>(filter.need==="all"||x.needs.includes(filter.need))&&(filter.doorway==="all"||x.doorway===filter.doorway));
- return `<h1>Toolbox</h1><fieldset><legend>Need</legend>${chips("f-need",[["all","All"],...NEEDS],filter.need)}</fieldset><fieldset><legend>Where</legend>${chips("f-doorway",[["all","All"],["inside-me","Inside me"],["between-us","Between us"],["around-me","Around me"]],filter.doorway)}</fieldset><p>${m.length} tools</p><div class="grid">${m.map(card).join("")||"<p>No tools match yet.</p>"}</div>`},
+ return `<h1>Tools we can use</h1><fieldset><legend>Need</legend>${chips("f-need",[["all","All"],...NEEDS],filter.need)}</fieldset><fieldset><legend>Where</legend>${chips("f-doorway",[["all","All"],["inside-me","Inside me"],["between-us","Between us"],["around-me","Around me"]],filter.doorway)}</fieldset><p>${m.length} tools</p><div class="grid">${m.map(card).join("")||"<p>No tools match yet.</p>"}</div>`},
 
 tool:()=>{const x=TOOLS.find(y=>y.id===flow.tool),[label,url]=EV[x.ev];
  return `<h1>${x.title}</h1><span class="tag">${x.type}</span>
@@ -93,7 +97,9 @@ underneath:()=>{const t=under.tab,u=under;let b="";
   <p aria-live="polite">${m.length} matching ${m.length===1?"strategy":"strategies"}, closest first</p>
   <div class="grid">${shown.map(([x,why])=>`<div>${card(x)}<p><small>Matches: ${why.map(esc).join(", ")}</small></p></div>`).join("")}</div>
   ${m.length>3?`<p><button data-all>${u.all?"Show fewer":"Show all "+m.length}</button></p>`:""}`}
- return `<h1>What's Underneath</h1>${chips("tab",[["needs","Needs"],["feelings","Feelings"],["parts","Parts"],["beliefs","Core beliefs"],["people","Who feels safe"],["feeds","What feeds me"]],t)}${b}<section><h2>Your strategies${picked.length?` (${picked.length} selected)`:""}</h2>${r}</section><p id="keep"></p>`},
+ return `<h1>What's Underneath</h1><section class="story"><h2>Why look underneath?</h2><p>The same moment can feel very different from one person, or one day, to the next. These help explain why.</p>
+<ul><li><b>Needs:</b> what you are missing or protecting, like safety, rest or belonging.</li><li><b>Parts:</b> sides of you that step in to protect you, like one that criticizes or one that shuts down.</li><li><b>Lenses:</b> the beliefs, past experiences, culture and conditions that color what you see.</li></ul>
+<p>It helps to look when the same thing keeps happening, when a reaction feels bigger than the moment, or when a tool hasn't helped. Then you can choose tools with more information. If you're overwhelmed or in danger, skip this for now: <button class="textlink" data-ground>ground yourself</button> or <button class="textlink" data-go="help">get help</button> first.</p></section>${chips("tab",[["needs","Needs"],["feelings","Feelings"],["parts","Parts"],["beliefs","Core beliefs"],["people","Who feels safe"],["feeds","What feeds me"]],t)}${b}<section><h2>Your strategies${picked.length?` (${picked.length} selected)`:""}</h2>${r}</section><p id="keep"></p>`},
 
 protect:()=>{
  const picked=EXPERIENCES.filter(e=>pr.pick.includes(e[0]));
@@ -184,7 +190,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if("play" in d){const id=d.play;if(auId===id&&!au.paused)return au.pause();if(auId!==id){auId=id;au.src=`audio/${id}.mp3`}au.play().catch(()=>{b.parentElement.querySelector("small").textContent="Audio didn't load. The words are in the transcript."});return}
  if("loop" in d){const v=b.previousElementSibling;v.paused?v.play().catch(()=>{}):v.pause();return}
  if("close" in d)return tooldlg.close();
- if(d.go){if(tooldlg.open)tooldlg.close();view=d.go;return render(true)}
+ if(d.go){if(tooldlg.open)tooldlg.close();view=d.go;if(d.story)under.tab=d.story;return render(true)}
  if(b.id==="ground"||"ground" in d){stopClips();return $("#dlg").showModal()}
  if(b.id==="exit"||"exit" in d){au.pause();au.removeAttribute("src");document.body.innerHTML="";location.replace("https://www.google.com/search?q=weather");return}
  if(d.tool){flow.tool=d.tool;flow.after="";flow.mine="";flow.fix="";plan.hidden=plan.hidden.filter(x=>x!==d.tool);if(!plan.log.some(l=>l.id===d.tool))plan.log.push({id:d.tool,after:""});clearInterval(timer);au.pause();renderTool();if(!tooldlg.open)tooldlg.showModal();sync();tooldlg.scrollTop=0;playOnce($("#toolbody video"));return}
