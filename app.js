@@ -32,7 +32,7 @@ home:()=>`<section class="story"><h1>You are writing your story</h1><p>Some page
 <ol><li><b>Choose who comes with you.</b> A friend, family, a group, your ancestors or faith. Just you is okay for now. <button class="textlink" data-go="underneath" data-story="people">Who feels safe?</button></li>
 <li><b>Understand why this is happening.</b> <button class="textlink" data-go="name">Name what you experience</button>, then look at <button class="textlink" data-go="underneath" data-story="needs">What's Underneath</button>.</li>
 <li><b>Rewrite what comes next.</b> Try one of the <button class="textlink" data-go="toolbox">tools we can use</button>, and keep what helps in <button class="textlink" data-go="wisdom">My plan</button>.</li></ol>
-<p>You can't change what happened. You can change what it gets to say about you.</p></section><h2>What's here right now?</h2><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
+<p>You can't change what happened. You can change what it gets to say about you.</p></section><h2>What's happening right now?</h2><p>You noticed something. That counts. Skip anything; "not sure" is always an answer.</p>
 <div class="grid">${[["name","Name what you experience","Walk through it one question at a time."],["toolbox","Tools we can use","Browse coping strategies without naming anything."],["underneath","What's Underneath","Needs, feelings, parts and beliefs."],["protect","Pick the Right Strategy","Name what you're experiencing and find coping strategies."]].map(([v,h,p])=>`<article class="card"><h3>${h}</h3><p>${p}</p><button data-go="${v}">Go</button></article>`).join("")}</div>`,
 
 name:()=>{const s=flow.step||0;let b="";
