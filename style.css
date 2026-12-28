@@ -131,3 +131,4 @@ body.menu-open #scrim{display:block;position:fixed;inset:0;z-index:19;background
 header .safe,#stuck .safe{flex-wrap:nowrap;justify-content:center;gap:6px}.safe .menubtn,.safe button{font-size:14px;padding:6px 9px;white-space:nowrap}}
 @media(max-width:400px){header .safe,#stuck .safe{gap:4px}.safe .menubtn,.safe button{font-size:13px;padding:6px 5px}#stuck{padding-inline:4px}header .bar{padding-inline:4px}}
 .hero{width:min(100%,124vh);min-width:min(100%,320px);max-width:none}.hero video{aspect-ratio:16/9;border-radius:14px}
+@media(max-width:700px){#side{gap:6px;padding:10px;overscroll-behavior:contain}#side button{min-height:44px;font-size:15px;padding:6px 8px;line-height:1.25}header .safe,#stuck .safe{flex-wrap:wrap}}
