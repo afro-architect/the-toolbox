@@ -243,5 +243,5 @@ new MutationObserver(()=>{gd.open?playOnce(gv):gv.pause()}).observe(gd,{attribut
 gv.addEventListener("click",()=>gv.paused?gv.play().catch(()=>{}):gv.pause());
 
 $("#dlg").addEventListener("close",()=>au.pause());
-const pin=()=>{$("#stuck").hidden=$("header nav").getBoundingClientRect().top>=0};
+const pin=()=>{$("#stuck").hidden=$("header .safe").getBoundingClientRect().bottom>=0};
 addEventListener("scroll",pin,{passive:true});addEventListener("resize",pin);pin();
